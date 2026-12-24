@@ -1,0 +1,50 @@
+version: "v0.4"
+project:
+  name: "A Lean proof of the B0 cut transition in the pinned m79 model"
+  description: >-
+    In the pinned m79 Pack/Cut formalization, for any Pack P and Cut c
+    with P.r c = 0, there exists a Cut d with P.r d = 1 or P.r d = 2.
+    This is a cut-existence theorem. It does not establish a cut-distance or
+    exchange bound, B1, line colouring, the general order-15 case,
+    or a solution to Erdős Problem #19.
+  authors: ["Nicolás Iglesias García"]
+  license: MIT
+  responsible_maintainers: ["Nicolás Iglesias García"]
+classification:
+  arxiv: [math.CO]
+  msc2020: [05B05]
+sources:
+  - title: "Line Colouring of 15-Point Linear Spaces: Structural Reductions and Verified Cases"
+    authors: ["Nicolás Iglesias García"]
+    id: "10.5281/zenodo.25584985"
+    type: preprint
+    location: "https://zenodo.org/records/25584985"
+    relationship: formalizes
+    note: "The v0.29 B0 supplement provides the analytic cut-transition result; this project checks the existence conclusion, without the exchange bound."
+related_formalizations:
+  - id: "https://github.com/nicogarrr/erdos-19-efl-n15/commit/51b8a92fb7cb4f6b4dd3b7f353f5cdb9c989c7dd"
+    relationship: builds-on
+    note: "Reuses the MIT-licensed underlying Pack/Cut formalization modules."
+status:
+  scope: "Cut existence only in the pinned m79 Pack/Cut model."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: "AI-assisted Lean proof development and a separate AI-assisted rebuild with the Lean kernel."
+  notes: "The Lean kernel checked the proof. The independent rebuild was an automated check, not human peer review."
+fidelity:
+  divergences: "The formal theorem asserts existence, not the analytic exchange bound."
+review:
+  status: agent-reviewed
+  notes: "Separate Lean rebuild and axiom inspection of the B0 assembly; no human peer review claimed."
+alignment:
+  namespace: EFLF3.WeakCut
+  statements:
+    - source: "v0.29 B0 supplement, existence of a cut with one or two AAW triples"
+      lean: EFLF3.WeakCut.Pack.zeroToPositive_independentB0
+      module: EFLF3.WeakCut.B0IndependentFullAssembly
+      status: proved
+      note: "Models a pack as 13 distinct linear triples on 15 points. The old cut has r=0; no radius bound is claimed."

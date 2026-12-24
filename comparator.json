@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "EFLF3.WeakCut.B0IndependentFullAssembly",
+  "theorem_names": [
+    "EFLF3.WeakCut.Pack.zeroToPositive_independentB0"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
